@@ -1,0 +1,515 @@
+{
+  "entities": {
+    "Store": {
+      "title": "Store",
+      "description": "Commercial store record keyed strictly by lowercase email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "storeName": { "type": "string", "maxLength": 80 },
+        "businessName": { "type": "string", "maxLength": 80 },
+        "specialty": { "type": "string", "maxLength": 80 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "storeLocation": { "type": "string", "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "electronics",
+            "mobiles",
+            "screens",
+            "gaming",
+            "fashion",
+            "perfumes",
+            "autoparts",
+            "furniture",
+            "shoes_bags",
+            "home_appliances",
+            "watches",
+            "general"
+          ]
+        },
+        "verified": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "banReason": { "type": "string", "maxLength": 300 },
+        "bannedAt": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "approved", "active", "rejected"] },
+        "planTier": { "type": "string", "enum": ["free_trial", "starter_60", "pro_100"] },
+        "maxProducts": { "type": "integer" },
+        "trialEndsAt": { "type": "string", "format": "date-time" },
+        "subscriptionEndsAt": { "type": "string", "maxLength": 40 },
+        "storeLogo": { "type": "string", "maxLength": 250000 },
+        "deliveryEnabled": { "type": "boolean" },
+        "noDelivery": { "type": "boolean" },
+        "deliveryZones": { "type": "object" },
+        "deliveryRates": { "type": "object" },
+        "defaultDeliveryFee": { "type": "number" },
+        "branches": { "type": "array" },
+        "greetingTemplate": { "type": "string", "maxLength": 300 },
+        "featuredRank": { "type": "integer" },
+        "isPinned": { "type": "boolean" },
+        "productCount": { "type": "integer" },
+        "agreedToTerms": { "type": "boolean" },
+        "agreedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "email",
+        "ownerId",
+        "name",
+        "whatsapp",
+        "city",
+        "category",
+        "verified",
+        "banned",
+        "planTier",
+        "maxProducts",
+        "trialEndsAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreProduct": {
+      "title": "StoreProduct",
+      "description": "Permanent commercial store product with tiny thumb and image slot references (no expiration).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "price": { "type": "number" },
+        "oldPriceLyd": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "isSpecialOffer": { "type": "boolean" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "electronics",
+            "mobiles",
+            "screens",
+            "gaming",
+            "fashion",
+            "perfumes",
+            "autoparts",
+            "furniture",
+            "shoes_bags",
+            "home_appliances",
+            "watches",
+            "general"
+          ]
+        },
+        "description": { "type": "string", "maxLength": 800 },
+        "noDelivery": { "type": "boolean" },
+        "deliveryFee": { "type": "number" },
+        "thumb": { "type": "string", "maxLength": 70000 },
+        "imageSlots": { "type": "array", "items": { "type": "string" } },
+        "authenticity": { "type": "string", "enum": ["original", "copy"] },
+        "brand": { "type": "string", "maxLength": 80 },
+        "stockQuantity": { "type": "integer" },
+        "selectedBranch": { "type": "string", "maxLength": 100 },
+        "branchWhatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 140 },
+        "published": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "isHidden": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "hidden", "deleted"] },
+        "reportsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeEmail",
+        "ownerId",
+        "title",
+        "price",
+        "category",
+        "description",
+        "noDelivery",
+        "thumb",
+        "imageSlots",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreImageSlot": {
+      "title": "StoreImageSlot",
+      "description": "Permanent compressed JPEG image stored at slot_1..slot_100 under a commercial store.",
+      "type": "object",
+      "properties": {
+        "data": { "type": "string", "maxLength": 700000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["data", "createdAt"]
+    },
+    "IndividualSeller": {
+      "title": "IndividualSeller",
+      "description": "Permanent individual seller profile keyed by lowercase email (kept forever).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 40 },
+        "banned": { "type": "boolean" },
+        "isBanned": { "type": "boolean" },
+        "banReason": { "type": "string", "maxLength": 300 },
+        "bannedAt": { "type": "string", "maxLength": 40 },
+        "agreedToTerms": { "type": "boolean" },
+        "agreedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "ownerId", "name", "whatsapp", "city", "banned", "createdAt", "updatedAt"]
+    },
+    "IndividualPost": {
+      "title": "IndividualPost",
+      "description": "Top-level individual seller listing with 7-day auto-expiry and no delivery fields.",
+      "type": "object",
+      "properties": {
+        "sellerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "sellerName": { "type": "string", "maxLength": 80 },
+        "directPhone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 140 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "price": { "type": "number" },
+        "oldPriceLyd": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "isSpecialOffer": { "type": "boolean" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "electronics",
+            "mobiles",
+            "screens",
+            "gaming",
+            "fashion",
+            "perfumes",
+            "autoparts",
+            "furniture",
+            "shoes_bags",
+            "home_appliances",
+            "watches",
+            "general"
+          ]
+        },
+        "description": { "type": "string", "maxLength": 800 },
+        "thumb": { "type": "string", "maxLength": 70000 },
+        "photoSlots": { "type": "array", "items": { "type": "string" } },
+        "noDelivery": { "type": "boolean" },
+        "authenticity": { "type": "string", "enum": ["original", "copy"] },
+        "brand": { "type": "string", "maxLength": 80 },
+        "stockQuantity": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "isHidden": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "hidden", "deleted"] },
+        "reportsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sellerEmail",
+        "ownerId",
+        "title",
+        "price",
+        "category",
+        "description",
+        "thumb",
+        "photoSlots",
+        "noDelivery",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "IndividualPhotoSlot": {
+      "title": "IndividualPhotoSlot",
+      "description": "7-day expiring JPEG photo slot (slot_1..slot_100) belonging to an individual seller.",
+      "type": "object",
+      "properties": {
+        "data": { "type": "string", "maxLength": 700000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["data", "createdAt", "expiresAt"]
+    },
+    "StoreOrder": {
+      "title": "StoreOrder",
+      "description": "Confirmed customer order under a commercial store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeEmail": { "type": "string", "format": "email" },
+        "ownerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "city": { "type": "string" },
+        "variant": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "productPriceLyd": { "type": "number" },
+        "deliveryCostLyd": { "type": "number" },
+        "deliveryEnabled": { "type": "boolean" },
+        "totalLyd": { "type": "number" },
+        "selectedBranch": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "preparing", "delivered", "cancelled"] },
+        "source": { "type": "string", "enum": ["ai_dm", "marketplace", "manual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "storeEmail",
+        "ownerId",
+        "productId",
+        "productName",
+        "customerName",
+        "customerPhone",
+        "city",
+        "quantity",
+        "productPriceLyd",
+        "deliveryCostLyd",
+        "totalLyd",
+        "status",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductReport": {
+      "title": "ProductReport",
+      "description": "Community moderation report on a store product or individual post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "storeEmail": { "type": "string" },
+        "productName": { "type": "string" },
+        "thumb": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerEmail": { "type": "string" },
+        "sellerRole": { "type": "string", "enum": ["merchant", "individual"] },
+        "reason": { "type": "string" },
+        "reporterUid": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "deleted", "acquitted", "banned"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productName", "sellerName", "reason", "status", "createdAt"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Store plan upgrade payment receipt submitted for admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeEmail": { "type": "string" },
+        "storeName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "planId": { "type": "string", "enum": ["starter_60", "pro_100"] },
+        "amountLyd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["mobicash", "tadawul", "libyana_almadar"] },
+        "referenceCode": { "type": "string" },
+        "receiptImageUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "storeEmail",
+        "storeName",
+        "ownerId",
+        "planId",
+        "amountLyd",
+        "paymentMethod",
+        "referenceCode",
+        "receiptImageUrl",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnalyticsTraffic": {
+      "title": "AnalyticsTraffic",
+      "description": "Site visitor analytics counter.",
+      "type": "object",
+      "properties": {
+        "totalVisits": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalVisits", "updatedAt"]
+    },
+    "HeroBannerAd": {
+      "title": "HeroBannerAd",
+      "description": "Dedicated cloud promotional hero banner ad managed by admin (max 15 active banners).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "imageData": { "type": "string", "maxLength": 700000 },
+        "title": { "type": "string", "maxLength": 120 },
+        "linkUrl": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageData", "createdAt"]
+    },
+    "AppVersionControl": {
+      "title": "AppVersionControl",
+      "description": "In-app version check and update prompt config managed exclusively by admin.",
+      "type": "object",
+      "properties": {
+        "latestVersion": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "updateUrl": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "isMandatory": { "type": "boolean" },
+        "releaseNotes": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["latestVersion", "updateUrl", "isMandatory", "releaseNotes", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account record keyed by Firebase Auth UID for cross-device favorites and account sync.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "favorites": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AdminDeviceBinding": {
+      "title": "AdminDeviceBinding",
+      "description": "Device-bound 16-character admin security key hash, device fingerprint, and 30-minute lockout state.",
+      "type": "object",
+      "properties": {
+        "adminEmailHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "keyHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "deviceFingerprint": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "webAuthnCredentialId": { "type": "string", "maxLength": 512 },
+        "failedAttempts": { "type": "integer" },
+        "lockedUntilMs": { "type": "integer" },
+        "bindingEpoch": { "type": "integer" },
+        "boundAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminEmailHash", "keyHash", "deviceFingerprint", "failedAttempts", "lockedUntilMs", "boundAt", "updatedAt"]
+    },
+    "BannedAdminAttempt": {
+      "title": "BannedAdminAttempt",
+      "description": "Cloud ban record created immediately when an unauthorized email attempts Admin login.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "attemptedEmail": { "type": "string", "maxLength": 200 },
+        "emailHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "deviceFingerprint": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "banned": { "type": "boolean" },
+        "banEpoch": { "type": "integer" },
+        "userAgent": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "attemptedEmail", "emailHash", "deviceFingerprint", "reason", "banned", "createdAt"]
+    },
+    "BannedAdminDevice": {
+      "title": "BannedAdminDevice",
+      "description": "Cloud ban record created immediately when an unrecognized device or unauthorized email attempts Admin access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deviceFingerprint": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "attemptedEmail": { "type": "string", "maxLength": 200 },
+        "emailHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "banned": { "type": "boolean" },
+        "banEpoch": { "type": "integer" },
+        "userAgent": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "deviceFingerprint", "attemptedEmail", "emailHash", "reason", "banned", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stores/{email}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Commercial stores keyed by lowercase email."
+    },
+    "/stores/{email}/products/{productId}": {
+      "schema": { "$ref": "#/entities/StoreProduct" },
+      "description": "Permanent commercial store product catalog items."
+    },
+    "/stores/{email}/images/{slotId}": {
+      "schema": { "$ref": "#/entities/StoreImageSlot" },
+      "description": "Permanent compressed JPEG product image slots (slot_1..slot_100)."
+    },
+    "/stores/{email}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/StoreOrder" },
+      "description": "Customer orders under a commercial store."
+    },
+    "/individualSellers/{email}": {
+      "schema": { "$ref": "#/entities/IndividualSeller" },
+      "description": "Individual seller profiles keyed by lowercase email (kept forever)."
+    },
+    "/individualPosts/{postId}": {
+      "schema": { "$ref": "#/entities/IndividualPost" },
+      "description": "Top-level individual seller listings expiring 7 days after creation."
+    },
+    "/individualSellers/{email}/photos/{slotId}": {
+      "schema": { "$ref": "#/entities/IndividualPhotoSlot" },
+      "description": "Compressed JPEG individual seller photo slots (slot_1..slot_100) expiring after 7 days."
+    },
+    "/store_hero_ads/{adId}": {
+      "schema": { "$ref": "#/entities/HeroBannerAd" },
+      "description": "Dedicated top cloud promotional banner carousel ads (isolated from products)."
+    },
+    "/product_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ProductReport" },
+      "description": "Community moderation reports."
+    },
+    "/subscriptionRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRequest" },
+      "description": "Plan upgrade receipts."
+    },
+    "/analytics/{docId}": {
+      "schema": { "$ref": "#/entities/AnalyticsTraffic" },
+      "description": "Live visitor counter."
+    },
+    "/app_settings/{docId}": {
+      "schema": { "$ref": "#/entities/AppVersionControl" },
+      "description": "App-wide configuration including version_control update prompt."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile keyed by Firebase Auth UID storing email, uid, createdAt, and favorites."
+    },
+    "/admin_security/{docId}": {
+      "schema": { "$ref": "#/entities/AdminDeviceBinding" },
+      "description": "Device-bound admin 16-character key hash and lockout state at device_binding."
+    },
+    "/banned_admin_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/BannedAdminDevice" },
+      "description": "Immediate cloud ban records for unrecognized devices attempting Admin access."
+    },
+    "/banned_admin_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/BannedAdminAttempt" },
+      "description": "Immediate cloud ban records for unauthorized admin login attempts."
+    }
+  }
+}

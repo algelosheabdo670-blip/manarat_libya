@@ -1,0 +1,11 @@
+{
+  "name": "منارة ليبيا — منارة الهداية وخدمة الأمة",
+  "description": "القرآن الكريم برواية قالون عن نافع وحفص عن عاصم، التلقين القرآني، موسوعة الحديث النبوي، مواقيت الصلاة والقبلة، وأذكار حصن المسلم. تطوير NOVA COMPANY.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

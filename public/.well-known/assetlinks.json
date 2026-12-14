@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.run.europe_west2.ai_raddad_ai_264397810074.twa",
+      "sha256_cert_fingerprints": [
+        "A4:5F:6E:25:0F:FC:85:60:A0:E1:19:5A:15:48:16:EE:2A:05:9E:6D:0F:42:C7:FC:D2:7C:34:F6:9B:A7:6E:D9"
+      ]
+    }
+  }
+]
